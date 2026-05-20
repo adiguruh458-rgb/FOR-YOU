@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hacchan! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            width: min(100%, 860px);
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 1s ease-in-out;
+            padding: 0 20px;
+        }
+
+        .birthday-message {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .birthday-message h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 12px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: slideDown 1s ease-out 0.3s both;
+            letter-spacing: 0.02em;
+        }
+
+        .birthday-message h2 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            margin-bottom: 18px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #ffe9ff, #ffd1ff 30%, #f9f, #ea9cff);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 18px rgba(127, 17, 17, 0.55);
+            animation: glowText 1.8s ease-in-out infinite alternate, floatText 3s ease-in-out infinite;
+        }
+
+        .birthday-message p {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: slideDown 1s ease-out 0.6s both;
+            line-height: 1.55;
+        }
+
+        .birthday-message p.subtitle {
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+
+        .action-row,
+        .balloon-row,
+        .note-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-row {
+            margin-top: 34px;
+            animation: slideDown 1s ease-out 0.9s both;
+        }
+
+        .balloon-row {
+            margin-top: 42px;
+            animation: slideDown 1s ease-out 1s both;
+            gap: 18px;
+        }
+
+        .note-row {
+            margin-top: 60px;
+            animation: slideDown 1s ease-out 1.3s both;
+        }
+
+        .note-text {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .emoji-container {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .link-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 50% 30%, #ffe6f0 0%, #ffb3d9 25%, #ff809f 55%, #ff4d7f 100%);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 700;
+            border-radius: 50%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+            text-align: center;
+            line-height: 1.2;
+            white-space: pre-line;
+            padding: 16px;
+        }
+
+        .link-button:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+            filter: brightness(1.05);
+        }
+
+        .link-button::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 65%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .balloon {
+            display: inline-block;
+            font-size: 3em;
+            margin: 0 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .balloon:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        /* Falling Snow Animation */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1.5em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 12px rgba(255, 255, 255, 0.45), 0 0 24px rgba(255, 182, 233, 0.45);
+            }
+            to {
+                text-shadow: 0 0 24px rgba(255, 255, 255, 0.75), 0 0 38px rgba(255, 141, 209, 0.65);
+            }
+        }
+
+        @keyframes floatText {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .birthday-message h1 {
+                font-size: 2.5em;
+            }
+
+            .birthday-message p {
+                font-size: 1.2em;
+            }
+
+            .balloon {
+                font-size: 2em;
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snowflakes" id="snowflakesContainer"></div>
+
+    <div class="container">
+        <div class="birthday-message">
+            <h1>🎂緒誕生日おめでとう🎂</h1>
+            <h2>はっちゃん</h2>
+            <p>22歳の誕生日おめでとう 🎉</p>
+            <p class="subtitle">あなたの特別な日が幸せで満たされますように</p>
+            <p class="subtitle"> あなたは私にとって全てです✨</p>
+        </div>
+
+        <div class="action-row">
+            <a class="link-button" href="pentil.html">これを押せ</a>
+        </div>
+
+        <div class="balloon-row">
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+        </div>
+
+        <div class="note-row">
+            <p class="note-text">🌟 Wishing you all the best! 🌟</p>
+        </div>
+    </div>
+
+    <script>
+        // Create falling snowflakes
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakesContainer');
+            const snowflakeCount = 50;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+
+                const randomLeft = Math.random() * window.innerWidth;
+                const randomDuration = Math.random() * 10 + 10; // 10-20 seconds
+                const randomDelay = Math.random() * 5; // 0-5 seconds delay
+
+                snowflake.style.left = randomLeft + 'px';
+                snowflake.style.animationDuration = randomDuration + 's';
+                snowflake.style.animationDelay = randomDelay + 's';
+                snowflake.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+
+                container.appendChild(snowflake);
+            }
+
+            // Recreate snowflakes every 20 seconds for continuous effect
+            setTimeout(createSnowflakes, 20000);
+        }
+
+        // Initialize snowflakes on page load
+        window.addEventListener('load', createSnowflakes);
+
+        // Create confetti effect
+        function createConfetti() {
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#C7CEEA'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = randomColor;
+                confetti.style.borderRadius = '50%';
+                confetti.style.opacity = '0.8';
+                
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 0.5;
+                confetti.style.animation = `fall ${duration}s linear ${delay}s forwards`;
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), (duration + delay) * 1000);
+            }
+        }
+
+        // Trigger confetti on click or every 5 seconds
+        document.addEventListener('click', createConfetti);
+        setInterval(createConfetti, 8000);
+    </script>
+</body>
+</html>

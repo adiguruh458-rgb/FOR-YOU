@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puisi - Bunga Jatuh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a56 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .flowers-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            top: -50px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotateZ(0deg);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .poem-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .side-button {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 11;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ff8c6a, #ff5a9c);
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 18px 36px rgba(255, 90, 156, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            font-size: 1.4rem;
+        }
+
+        .side-button:hover {
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 22px 42px rgba(255, 90, 156, 0.4);
+            filter: brightness(1.05);
+        }
+
+        .side-button span {
+            display: block;
+            transform: rotate(-15deg);
+        }
+
+        .poem-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: #d4685f;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .poem-subtitle {
+            text-align: center;
+            font-size: 1em;
+            color: #b8948f;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .poem-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff9a56, transparent);
+            margin: 20px auto;
+        }
+
+        .poem-text {
+            color: #4a3f3f;
+            font-size: 1.2em;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .poem-stanza {
+            margin-bottom: 25px;
+        }
+
+        .poem-line {
+            margin-bottom: 8px;
+        }
+
+        .author {
+            text-align: right;
+            font-size: 1em;
+            color: #b8948f;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .poem-container {
+                padding: 40px 25px;
+                max-width: 90%;
+            }
+
+            .poem-title {
+                font-size: 2em;
+            }
+
+            .poem-text {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="side-button" href="yen.html" title="Buka Prank Jumpscare"><span>💀</span></a>
+    <div class="flowers-container" id="flowersContainer"></div>
+
+    <div class="poem-container">
+        <h1 class="poem-title">🌸 はっちゃん 🌸</h1>
+        <p class="poem-subtitle">Sebuah puisi untukmu</p>
+        <div class="poem-divider"></div>
+
+        <div class="poem-text">
+            <div class="poem-stanza">
+                <div class="poem-line">君と出会ってから</div>
+                <div class="poem-line">毎日が特別になった</div>
+                <div class="poem-line">笑うたびに心が温かくなる</div>
+                <div class="poem-line">遠くにいても、近くに感じる</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="poem-line">君の声が、僕の力になる
+</div>
+                <div class="poem-line">どんな日でも、君を想っている</div>
+                <div class="poem-line">これからもずっと一緒に</div>
+                <div class="poem-line">手をつないで歩いていこう</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="poem-line">君は僕の大切な人</div>
+                
+            </div>
+
+            
+        </div>
+
+        <p class="author">— FOR YOU —</p>
+    </div>
+
+    <script>
+        // Create falling flowers
+        function createFlowers() {
+            const container = document.getElementById('flowersContainer');
+            const flowerTypes = ['🌸', '🌺', '🌷', '🌹', '💐', '🏵️'];
+            const flowerCount = 30;
+
+            for (let i = 0; i < flowerCount; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                
+                const randomFlower = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                flower.innerHTML = randomFlower;
+
+                const randomLeft = Math.random() * window.innerWidth;
+                const randomDuration = Math.random() * 15 + 12; // 12-27 seconds
+                const randomDelay = Math.random() * 8; // 0-8 seconds delay
+                const randomSize = Math.random() * 1.5 + 1.2; // 1.2-2.7em
+
+                flower.style.left = randomLeft + 'px';
+                flower.style.animationDuration = randomDuration + 's';
+                flower.style.animationDelay = randomDelay + 's';
+                flower.style.fontSize = randomSize + 'em';
+                flower.style.opacity = Math.random() * 0.4 + 0.5; // 0.5-0.9 opacity
+
+                container.appendChild(flower);
+            }
+
+            // Recreate flowers every 27 seconds for continuous effect
+            setTimeout(createFlowers, 27000);
+        }
+
+        // Initialize flowers on page load
+        window.addEventListener('load', createFlowers);
+
+        // Also create flowers immediately for faster initial display
+        createFlowers();
+    </script>
+</body>
+</html>
